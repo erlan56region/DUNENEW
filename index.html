@@ -48,7 +48,7 @@ nav{height:100%;display:flex;align-items:stretch;gap:31px}nav button{background:
 
 
 /* Ambient tips never capture mouse, touch, or keyboard input. */
-.auto-hint{position:absolute;z-index:3;left:14px;bottom:72px;max-width:min(310px,calc(100% - 28px));padding:10px 13px;background:#172018e8;border-left:3px solid #d7b770;box-shadow:0 4px 18px #0006;color:#f3ead1;font-size:12px;line-height:1.45;pointer-events:none}.auto-hint[hidden]{display:none}.auto-hint strong{display:block;color:#d7b770;font:10px var(--mono);letter-spacing:.7px;margin-bottom:4px}.auto-hint.warning{z-index:9;border-color:#e69b73}.auto-hint.warning strong{color:#ffc197}@media(max-width:620px){.auto-hint{left:9px;bottom:55px;max-width:min(270px,calc(100% - 18px));font-size:11px;padding:8px 10px}}
+.auto-hint{position:absolute;z-index:3;left:14px;bottom:72px;max-width:min(310px,calc(100% - 28px));padding:10px 13px;background:#172018e8;border-left:3px solid #d7b770;box-shadow:0 4px 18px #0006;color:#f3ead1;font-size:12px;line-height:1.45;pointer-events:none}.auto-hint[hidden]{display:none}.auto-hint strong{display:block;color:#d7b770;font:10px var(--mono);letter-spacing:.7px;margin-bottom:4px}.auto-hint.warning{z-index:9;left:50%;bottom:auto;top:78px;transform:translateX(-50%);width:min(460px,calc(100% - 20px));max-width:none;background:#471b16f5;border:1px solid #ffab76;border-left:4px solid #ff815e;box-shadow:0 0 25px #b7392477;font-size:14px}.auto-hint.warning strong{color:#ffc197}@media(max-width:620px){.auto-hint{left:9px;bottom:55px;max-width:min(270px,calc(100% - 18px));font-size:11px;padding:8px 10px}}
 
 </style>
 </head>
@@ -95,7 +95,7 @@ nav{height:100%;display:flex;align-items:stretch;gap:31px}nav button{background:
 <div class="workspace">
 <div class="battlefield" id="battlefield">
 <canvas id="gameCanvas" aria-label="Интерактивное поле боя Арракиса"></canvas>
-<div class="map-top"><div class="map-title"><strong><span class="dot"></span> ТАКТИЧЕСКАЯ КАРТА</strong><small>АРРАКИН · СЕКТОР 07 · 26° N / 62° E</small></div><div class="map-tools"><button class="icon-btn tutorial-launch" id="tutorialOpen" title="Открыть подсказки" aria-label="Открыть подсказки">?</button><button class="icon-btn" id="zoomOut" title="Отдалить"><svg><use href="#i-minus"/></svg></button><span class="zoom-level" id="zoomValue">100%</span><button class="icon-btn" id="zoomIn" title="Приблизить"><svg><use href="#i-plus"/></svg></button><button class="icon-btn" id="resetCamera" title="Обзор сектора"><svg><use href="#i-home"/></svg></button></div></div>
+<div class="map-top"><div class="map-title"><strong><span class="dot"></span> ТАКТИЧЕСКАЯ КАРТА</strong><small>АРРАКИН · СЕКТОР 07 · 26° N / 62° E</small></div><div class="map-tools"><button class="icon-btn tutorial-launch" id="tutorialOpen" title="Открыть обучение" aria-label="Открыть обучение">? Обучение</button><button class="icon-btn" id="zoomOut" title="Отдалить"><svg><use href="#i-minus"/></svg></button><span class="zoom-level" id="zoomValue">100%</span><button class="icon-btn" id="zoomIn" title="Приблизить"><svg><use href="#i-plus"/></svg></button><button class="icon-btn" id="resetCamera" title="Обзор сектора"><svg><use href="#i-home"/></svg></button></div></div>
 <div class="placement-banner" id="placementBanner"></div><div class="auto-hint" id="autoHint" hidden role="status" aria-live="polite"><strong id="autoHintTitle"></strong><span id="autoHintText"></span></div>
 <section class="tutorial-pop" id="tutorialPop" hidden aria-live="polite" aria-label="Подсказка"><div class="eyebrow" id="tutorialCount"></div><h3 id="tutorialTitle"></h3><p id="tutorialText"></p><div class="tutorial-actions"><button class="text-button" id="tutorialBack">← Назад</button><button class="primary" id="tutorialNext">Далее</button><button class="text-button" id="tutorialClose">Закрыть подсказки</button></div></section>
 <div class="briefing-card" id="briefing">
@@ -384,7 +384,7 @@ function addBuilding(kind,x,y,owner=0,build=1){const d=BUILD[kind],b={id:nextId+
 function resetGame(campaignIndex=0){
  lastCombatTime=-Infinity;stopDialogueSpeech();
  if($('dialogueScreen'))$('dialogueScreen').hidden=true;if($('tutorialPop'))$('tutorialPop').hidden=true;
-G={state:'briefing',credits:1200,time:0,harvested:0,kills:0,score:0,queue:[],wave:0,nextWave:48,nextWorm:78,worm:null,powerUse:75,powerMax:130,cap:28,enemyCredits:1600,enemyQueue:[],enemyBuildCheck:0,enemyTrainCheck:0,stage:0,marketQueue:[],marketBought:0,mission:$('missionSelect').value,campaignIndex,transitionRemaining:0,transitionBlocked:false,missionHarvestStart:0,enemySites:[],hintElapsed:0,hintIndex:0,hintNextAt:5,hintRemaining:0,hintText:'',hintTitle:'',hintWarning:false,upgrades:{weapons:0,armor:0,harvest:0,production:0}};
+G={state:'briefing',credits:1200,time:0,harvested:0,kills:0,score:0,queue:[],wave:0,nextWave:48,nextWorm:78,worm:null,powerUse:75,powerMax:130,cap:28,enemyCredits:1600,enemyQueue:[],enemyBuildCheck:0,enemyTrainCheck:0,stage:0,marketQueue:[],marketBought:0,mission:$('missionSelect').value,campaignIndex,transitionRemaining:0,transitionBlocked:false,missionHarvestStart:0,enemySites:[],hintElapsed:0,hintIndex:0,hintNextAt:0,hintRemaining:0,hintText:'',hintTitle:'',hintWarning:false,upgrades:{weapons:0,armor:0,harvest:0,production:0}};
 units=[];buildings=[];projectiles=[];effects=[];nextId=1;selected=[];mode=null;placement=null;camera={x:WW/2,y:WH/2,zoom:1};
 addBuilding('yard',350,686);addBuilding('wind',285,521);addBuilding('factory',491,532);addBuilding('refinery',565,764);addBuilding('turret',672,596);
 let shift=G.mission==='campaign'?(campaignIndex%3)*130:0;const enemy=addBuilding('yard',2000+shift,330,1);G.enemyHQ=enemy.id;G.enemySites.push({x:enemy.x,y:enemy.y});enemy.houseLabel=G.mission==='campaign'?CAMPAIGN[campaignIndex].enemy:'Харконнены';enemy.emerge=0;let enemyWind=addBuilding('wind',2100+shift,430,1);enemyWind.emerge=0;
@@ -644,8 +644,8 @@ for(let p of projectiles){p.life-=dt;if(p.target.dead){p.life=0;continue}let dx=
 projectiles=projectiles.filter(p=>p.life>0);
 if(G.marketQueue.length&&hasBuilding(0,'starport')){let q=G.marketQueue[0];q.time+=dt*powerFor(0);if(q.time>=q.total){let port=buildings.find(b=>!b.dead&&b.owner===0&&b.kind==='starport'&&b.build>=1);if(port){addUnit(q.kind,port.x+75,port.y+50);G.marketQueue.shift();toast('CHOAM доставила: '+UNIT[q.kind].name)}}}
 if(G.mission!=='campaign')updateStory();updateEnemy(dt);if(G.time>=G.nextWave)spawnWave();
-if(G.time>=G.nextWorm&&!G.worm){let target=units.find(u=>!u.dead&&u.owner===0&&u.kind==='harvester'&&spicePatches.some(p=>dist(p,u)<p.rx+40));G.nextWorm=G.time+65;if(target){G.worm={x:target.x,y:target.y,t:0,hit:false};showAutoHint('ЧЕРВЬ ПРИБЛИЖАЕТСЯ','Никто не застрахован: червь опасен любой наземной технике и пехоте — своим и врагам. Уведите войска из кольца!',6.8,true);sound('warn')}}
-if(G.worm){let w=G.worm;w.t+=dt;if(w.t>=7&&!w.hit){w.hit=true;sound('boom');for(let u of units)if(!u.dead&&UNIT[u.kind].group!=='air'&&dist(u,w)<80)damage(u,190,-1);effects.push({type:'explosion',x:w.x,y:w.y,life:1,max:1,size:80})}if(w.t>10)G.worm=null}
+if(G.time>=G.nextWorm&&!G.worm){let target=units.find(u=>!u.dead&&u.owner===0&&u.kind==='harvester'&&spicePatches.some(p=>dist(p,u)<p.rx+40));G.nextWorm=G.time+65;if(target){G.worm={x:target.x,y:target.y,t:0,hit:false};showAutoHint('ОПАСНОСТЬ: ЧЕРВЬ','Червь приближается! Уведите наземные войска из красного круга. Червь опасен всем: и своим, и врагам.',10,true);sound('warn')}}
+if(G.worm){let w=G.worm;w.t+=dt;if(w.t>=7&&!w.hit){w.hit=true;showAutoHint('ЧЕРВЬ ПОЯВИЛСЯ!','Никто не застрахован: червь ранит любые наземные войска рядом — ваши, союзников и врагов. Авиация в безопасности.',5,true);sound('boom');for(let u of units)if(!u.dead&&UNIT[u.kind].group!=='air'&&dist(u,w)<80)damage(u,190,-1);effects.push({type:'explosion',x:w.x,y:w.y,life:1,max:1,size:80})}if(w.t>10)G.worm=null}
 effects.forEach(e=>e.life-=dt);effects=effects.filter(e=>e.life>0);units=units.filter(u=>!u.dead);buildings=buildings.filter(b=>!b.dead);
 if(!buildings.some(b=>!b.owner&&b.kind==='yard'))endGame(false);
 else if(G.mission==='campaign'&&!G.transitionBlocked&&campaignComplete())completeCampaignMission();
@@ -669,10 +669,15 @@ function completeCampaignMission(){if(G.campaignIndex===CAMPAIGN.length-1){endGa
 const AUTO_HINTS=[
  ['УПРАВЛЕНИЕ','ЛКМ — выбрать отряд или выделить рамкой. ПКМ — двигаться или атаковать.'],
  ['ВСЯ АРМИЯ','Нажмите Q или кнопку «Вся армия», чтобы быстро выбрать боевые отряды.'],
+ ['ЦЕЛЬ','Текущая цель и её прогресс показаны справа в разделе «Задачи операции».'],
  ['ДОБЫЧА','Харвестеры собирают спайс автоматически. Защищайте их от врагов.'],
  ['ПОДКРЕПЛЕНИЯ','Откройте вкладку «Войска» справа и выберите отряд для производства.'],
  ['СТРОИТЕЛЬСТВО','Выберите вкладку «Постройки», затем разместите здание рядом с базой.'],
  ['ЭНЕРГИЯ','Ветроловки дают энергию. При нехватке производство замедляется.'],
+ ['АТАКА','Выберите отряд, нажмите A и щёлкните по врагу. Для движения используйте M.'],
+ ['ТАЧПАД','Нажатие двумя пальцами на тачпаде обычно работает как правая кнопка мыши.'],
+ ['ОБОРОНА','Защищайте строительный двор: потеря всех дворов означает поражение.'],
+ ['СОЮЗНИКИ','Фримены и контрабандисты сражаются самостоятельно и не занимают лимит армии.'],
  ['КАРТА','Мини-карта перемещает камеру; + и − меняют масштаб. Пробел ставит игру на паузу.'],
  ['ПОМОЩЬ','Кнопка ? над картой открывает подробные подсказки в любое время.']
 ];
@@ -682,8 +687,8 @@ function updateAutoHints(dt){
  if(G.state!=='playing'||modalOpen)return;
  G.hintElapsed+=dt;
  if(G.hintRemaining>0)G.hintRemaining=Math.max(0,G.hintRemaining-dt);
- // Do not interrupt combat or stack a new tip over one already on screen.
- if(!G.hintRemaining&&$('tutorialPop').hidden&&G.hintIndex<AUTO_HINTS.length&&G.hintElapsed>=G.hintNextAt&&G.time-lastCombatTime>=8){let tip=AUTO_HINTS[G.hintIndex++];G.hintNextAt=G.hintElapsed+35;showAutoHint(tip[0],tip[1])}
+ // Hints continue during combat, but never interrupt a worm warning or the manual guide.
+ if(!G.hintRemaining&&$('tutorialPop').hidden&&G.hintElapsed>=G.hintNextAt){let tip=AUTO_HINTS[G.hintIndex++];let completed=G.hintIndex>=AUTO_HINTS.length;if(completed)G.hintIndex=0;G.hintNextAt=G.hintElapsed+(completed?120:20);showAutoHint(tip[0],tip[1])}
  syncAutoHint();
 }
 // Checkpoints capture the complete mission-start state, including object references between units.
@@ -809,7 +814,7 @@ function openMissionDialogue(first){
  if(campaign&&G.campaignIndex===8)dialogueLines.push(['Император','Командир Атрейдесов, вы прошли долгий путь. Но теперь перед вами сама Империя. Посмотрим, кому достанется будущее Арракиса.']);
  dialogueIndex=0;showTipsAfterDialogue=first;modalOpen=true;$('dialogueScreen').hidden=false;renderDialogue();$('dialogueNext').focus();
 }
-function finishDialogue(){if($('dialogueScreen').hidden)return;stopDialogueSpeech();$('dialogueScreen').hidden=true;modalOpen=false;if(showTipsAfterDialogue){showTipsAfterDialogue=false}else $('tutorialOpen').focus()}
+function finishDialogue(){if($('dialogueScreen').hidden)return;stopDialogueSpeech();$('dialogueScreen').hidden=true;modalOpen=false;if(showTipsAfterDialogue){showTipsAfterDialogue=false;updateAutoHints(0)}else $('tutorialOpen').focus()}
 function renderTutorial(){let tip=TUTORIAL[tutorialIndex];$('tutorialCount').textContent='ПОДСКАЗКА '+(tutorialIndex+1)+' / '+TUTORIAL.length;$('tutorialTitle').textContent=tip[0];$('tutorialText').textContent=tip[1];$('tutorialBack').disabled=tutorialIndex===0;$('tutorialNext').textContent=tutorialIndex===TUTORIAL.length-1?'Готово':'Далее'}
 function openTutorial(){if(G.state!=='playing'||modalOpen)return;tutorialIndex=0;$('tutorialPop').hidden=false;syncAutoHint();renderTutorial()}
 function dismissIntro(){startMusicFromGesture();$('introScreen').hidden=true;$('startBtn').focus()}
@@ -862,6 +867,7 @@ let w=mini.width,h=mini.height;mc.clearRect(0,0,w,h);mc.drawImage(terrain,0,0,w,
 mc.strokeStyle='#b7c99516';mc.lineWidth=1;for(let x=0;x<w;x+=w/8){line(mc,x,0,x,h,'#b7c99516')}for(let y=0;y<h;y+=h/5)line(mc,0,y,w,y,'#b7c99516');
 for(let b of buildings){if(b.dead)continue;rect(mc,b.x/WW*w-4,b.y/WH*h-3,8,6,b.owner?'#e29173':'#c4dc9a')}
 for(let u of units){if(u.dead)continue;ellipse(mc,u.x/WW*w,u.y/WH*h,2.4,2.4,u.owner?'#e07f60':u.ally?'#86e0dd':'#c2dba0')}
+if(G.worm){mc.save();mc.strokeStyle='#ff4d32';mc.lineWidth=3;mc.beginPath();mc.ellipse(G.worm.x/WW*w,G.worm.y/WH*h,Math.max(8,80/WW*w),Math.max(8,80/WH*h),0,0,Math.PI*2);mc.stroke();mc.restore()}
 let vw=Math.min(WW,CW/scale),vh=Math.min(WH,CH/scale);mc.strokeStyle='#dce3bc99';mc.lineWidth=1.5;mc.strokeRect((camera.x-vw/2)/WW*w,(camera.y-vh/2)/WH*h,vw/WW*w,vh/WH*h);
 let sy=(performance.now()*.022)%h;let g=mc.createLinearGradient(0,sy-25,0,sy);g.addColorStop(0,'#a9c88100');g.addColorStop(1,'#a9c88113');rect(mc,0,sy-25,w,25,g);line(mc,0,sy,w,sy,'#c5e19a20');
 }
@@ -896,7 +902,7 @@ else if(e.type==='muzzle'||e.type==='hit'){ellipse(ctx,e.x,e.y,4+p*9,4+p*9,'#f5d
 else if(e.type==='order'||e.type==='sonic'){ctx.strokeStyle=e.color||'#a3e4bd';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(e.x,e.y,12+p*28,(12+p*28)*.65,0,0,Math.PI*2);ctx.stroke();if(e.type==='order'){line(ctx,e.x-5,e.y,e.x+5,e.y,e.color);line(ctx,e.x,e.y-5,e.x,e.y+5,e.color)}}
 else if(e.type==='text'){ctx.font='bold 17px "IBM Plex Mono",monospace';ctx.textAlign='center';ctx.fillStyle='#e8dfa1';ctx.shadowColor='#303b1c';ctx.shadowBlur=5;ctx.fillText(e.text,e.x,e.y-p*35)}
 ctx.restore()}
-if(G.worm){let w=G.worm;if(w.t<7){ctx.save();ctx.strokeStyle='#e3bb7c';ctx.lineWidth=2;ctx.setLineDash([7,7]);ctx.beginPath();ctx.ellipse(w.x,w.y,80+Math.sin(t*6)*5,55+Math.sin(t*6)*3,0,0,Math.PI*2);ctx.stroke();ctx.restore();label(ctx,'СЕЙСМИЧЕСКАЯ АКТИВНОСТЬ · '+Math.ceil(7-w.t),w.x,w.y-75,'#f5c894')}else{ctx.save();ctx.translate(w.x,w.y);ctx.scale(1.8,1.8);drawUnit(ctx,{kind:'worm',x:0,y:0,owner:1},t);ctx.restore()}}
+if(G.worm){let w=G.worm;if(w.t<7){ctx.save();ctx.strokeStyle='#ff4b34';ctx.fillStyle='#ef4a2a33';ctx.lineWidth=4;ctx.setLineDash([10,6]);ctx.beginPath();ctx.ellipse(w.x,w.y,80,80,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.restore();label(ctx,'ЧЕРВЬ · ОПАСНОСТЬ · '+Math.ceil(7-w.t)+' С',w.x,w.y-95,'#ffd5a5')}else{ctx.save();ctx.translate(w.x,w.y);ctx.scale(1.8,1.8);drawUnit(ctx,{kind:'worm',x:0,y:0,owner:1},t);ctx.restore()}}
 if(placement){let ok=validBuild(mouse,placement);ctx.save();ctx.globalAlpha=.6;drawBuilding(ctx,{kind:placement,x:mouse.x,y:mouse.y,owner:ok?0:1,build:.5},t);ctx.strokeStyle=ok?'#d4e99f':'#ed9371';ctx.lineWidth=2;let d=BUILD[placement];ctx.strokeRect(mouse.x-d.w/2-12,mouse.y-d.h/2-12,d.w+24,d.h+24);ctx.restore()}
 for(let i=0;i<32;i++){let x=(i*111.3+t*(4+i%3))%WW,y=(i*173.9+Math.sin(t*.2+i)*12)%WH;line(ctx,x,y,x+18+i%15,y-5,'#f9dfad16',1)}
 ctx.restore();
